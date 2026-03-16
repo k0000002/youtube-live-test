@@ -1,39 +1,91 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YouTubeライブ埋め込みテスト</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 24px;
-      background: #f7f7f8;
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
       color: #111;
+      line-height: 1.6;
     }
-    .wrap {
-      max-width: 960px;
+
+    .container {
+      max-width: 1280px;
       margin: 0 auto;
-      background: #fff;
       padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
+
     h1 {
-      font-size: 24px;
-      margin-top: 0;
+      font-size: 28px;
+      margin-bottom: 8px;
     }
-    .video {
+
+    .lead {
+      margin-bottom: 32px;
+      color: #444;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .section p {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #555;
+    }
+
+    .video-chat-wrap {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .video-area.horizontal {
+      flex: 1 1 760px;
+      max-width: 800px;
+    }
+
+    .video-area.vertical {
+      flex: 0 0 380px;
+      width: 380px;
+    }
+
+    .video-box.horizontal {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 8px;
       background: #000;
+      border-radius: 10px;
     }
-    .video iframe {
+
+    .video-box.vertical {
+      position: relative;
+      width: 100%;
+      height: 676px;
+      overflow: hidden;
+      background: #000;
+      border-radius: 10px;
+    }
+
+    .video-box iframe {
       position: absolute;
       top: 0;
       left: 0;
@@ -41,33 +93,145 @@
       height: 100%;
       border: 0;
     }
+
+    .chat-area {
+      flex: 0 0 360px;
+      width: 360px;
+    }
+
+    .chat-box {
+      width: 100%;
+      height: 676px;
+      border: 0;
+      border-radius: 10px;
+      background: #fff;
+    }
+
     .note {
       margin-top: 16px;
-      padding: 12px 16px;
-      background: #f1f5f9;
-      border-radius: 8px;
       font-size: 14px;
-      line-height: 1.6;
+      color: #666;
+      background: #f0f3f7;
+      border-radius: 8px;
+      padding: 12px 14px;
     }
-    code {
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 4px;
+
+    @media (max-width: 900px) {
+      .video-chat-wrap {
+        display: block;
+      }
+
+      .video-area.horizontal,
+      .video-area.vertical,
+      .chat-area {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .video-area.vertical {
+        width: 100%;
+      }
+
+      .video-box.vertical {
+        height: 560px;
+      }
+
+      .chat-box {
+        margin-top: 16px;
+        height: 500px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .section h2 {
+        font-size: 20px;
+      }
+
+      .video-box.vertical {
+        height: 480px;
+      }
+
+      .chat-box {
+        height: 420px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>YouTubeライブ埋め込みテスト</h1>
-    <p>このページで、YouTubeライブがサイト上で正常に再生されるか確認できます。</p>
+  <div class="container">
+    <h1>YouTubeライブ埋め込みテストページ</h1>
+    <p class="lead">
+      横型ライブ＋チャット、縦型ライブ＋チャットをWEBページ上で表示し、
+      PC/SPで問題なく確認できるかをテストするための簡易ページです。
+    </p>
 
-    <div class="video">
-      <iframe
-        src="https://www.youtube.com/embed/ea2pTANEkHc?si=UY9YWcafGmflRw7S?autoplay=1&mute=1"
-        title="YouTube live test"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
+    <div class="section">
+      <h2>1. 横型YouTubeライブ ＋ チャット</h2>
+      <p>対象URL: https://www.youtube.com/watch?v=ea2pTANEkHc</p>
+
+      <div class="video-chat-wrap">
+        <div class="video-area horizontal">
+          <div class="video-box horizontal">
+            <iframe
+              src="https://www.youtube.com/embed/ea2pTANEkHc?autoplay=1&mute=1&playsinline=1&origin=https://k0000002.github.io"
+              title="横型YouTubeライブ"
+              allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="chat-area">
+          <iframe
+            class="chat-box"
+            src="https://www.youtube.com/live_chat?v=ea2pTANEkHc&embed_domain=k0000002.github.io"
+            title="横型ライブチャット">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="note">
+        PCでは「動画＋チャット」の確認がしやすいです。スマホではチャット表示が制約を受ける場合があります。
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. 縦型YouTubeライブ ＋ チャット</h2>
+      <p>対象URL: https://www.youtube.com/live/3gy1BVMVC-w</p>
+
+      <div class="video-chat-wrap">
+        <div class="video-area vertical">
+          <div class="video-box vertical">
+            <iframe
+              src="https://www.youtube.com/embed/3gy1BVMVC-w?autoplay=1&mute=1&playsinline=1&origin=https://k0000002.github.io"
+              title="縦型YouTubeライブ"
+              allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="chat-area">
+          <iframe
+            class="chat-box"
+            src="https://www.youtube.com/live_chat?v=3gy1BVMVC-w&embed_domain=k0000002.github.io"
+            title="縦型ライブチャット">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="note">
+        縦型ライブは動画の比率確認用です。チャット表示は配信状態や端末条件の影響を受けることがあります。
+      </div>
+    </div>
   </div>
 </body>
 </html>
